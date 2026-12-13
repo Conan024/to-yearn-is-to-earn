@@ -1,0 +1,13 @@
+{
+  "name": "to-yearn-is-to-earn",
+  "version": "1.0.0",
+  "description": "ToYearnIsToEarn bookstore for heartbreak and yearning powered by a GnuCOBOL backend",
+  "main": "server.js",
+  "scripts": {
+    "build:cobol": "cobc -x backend/checkout.cob -o backend/checkout",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

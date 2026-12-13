@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ToYearnIsToEarn | Books for the Broken &amp; Yearning</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Georgia', serif; }
+    body { margin: 0; background: #120d14; color: #f5eef2; }
+    header { background: #1d1421; padding: 1.75rem 2rem; border-bottom: 1px solid #38253f; }
+    header h1 { margin: 0 0 0.35rem; font-size: 1.65rem; letter-spacing: 0.03em; color: #fbcfe8; }
+    header p { margin: 0; color: #cbd5e1; font-size: 0.95rem; font-family: system-ui, sans-serif; }
+    .layout { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+    .card, .summary-card { background: #1d1421; border: 1px solid #38253f; border-radius: 10px; padding: 1.25rem; }
+    .badge { display: inline-block; font-size: 0.75rem; font-family: system-ui, sans-serif; background: #2d1b36; padding: 0.25rem 0.6rem; border-radius: 4px; color: #f472b6; }
+    .card h3 { margin: 0.65rem 0 0.4rem; font-size: 1.15rem; line-height: 1.35; }
+    .price { font-size: 1.2rem; font-weight: 700; margin: 0.6rem 0 0.25rem; font-family: system-ui, sans-serif; }
+    .stock { font-size: 0.85rem; color: #a1a1aa; margin-bottom: 1rem; font-family: system-ui, sans-serif; }
+    .qty-control { display: flex; align-items: center; gap: 0.5rem; font-family: system-ui, sans-serif; }
+    .qty-control input { width: 70px; padding: 0.4rem; border-radius: 6px; border: 1px solid #4c3257; background: #120d14; color: #fff; text-align: center; }
+    .row { display: flex; justify-content: space-between; margin: 0.65rem 0; font-family: system-ui, sans-serif; font-size: 0.95rem; }
+    .discount { color: #f472b6; }
+    .grand { font-size: 1.15rem; }
+    hr { border: 0; border-top: 1px solid #38253f; margin: 1rem 0; }
+    .payment-box { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1.25rem; font-family: system-ui, sans-serif; }
+    .payment-box input { padding: 0.65rem; border-radius: 6px; border: 1px solid #4c3257; background: #120d14; color: #fff; }
+    button { background: #be185d; color: #fff; border: none; padding: 0.8rem; border-radius: 6px; font-weight: 600; cursor: pointer; font-family: system-ui, sans-serif; }
+    button:hover { background: #9d174d; }
+    .banner { padding: 0.75rem; border-radius: 6px; margin-bottom: 1rem; font-size: 0.9rem; font-family: system-ui, sans-serif; background: #7f1d1d; color: #fecaca; }
+    .receipt { margin-top: 1rem; padding: 0.9rem; border-radius: 6px; background: #3b122b; border: 1px solid #831843; color: #fbcfe8; font-size: 0.9rem; font-family: system-ui, sans-serif; }
+    .hidden { display: none; }
+    @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ToYearnIsToEarn</h1>
+    <p>Books for the broken-hearted &amp; quietly yearning — pick 2 or more titles for a <strong>15% Yearning Bundle Discount</strong></p>
+  </header>
+
+  <main class="layout">
+    <section class="catalog">
+      <h2>Broken Hearts &amp; Yearning Shelf</h2>
+      <div id="product-grid" class="grid"></div>
+    </section>
+
+    <aside class="summary-card">
+      <h2>Order Summary</h2>
+      <div id="status-banner" class="banner hidden"></div>
+
+      <div class="totals">
+        <div class="row"><span>Total Books:</span><strong id="sum-items">0</strong></div>
+        <div class="row"><span>Subtotal:</span><strong id="sum-subtotal">PHP 0.00</strong></div>
+        <div class="row discount"><span>Yearning Discount (15%):</span><strong id="sum-discount">- PHP 0.00</strong></div>
+        <div class="row"><span>VAT (12%):</span><strong id="sum-vat">PHP 0.00</strong></div>
+        <hr />
+        <div class="row grand"><span>Grand Total:</span><strong id="sum-total">PHP 0.00</strong></div>
+      </div>
+
+      <div class="payment-box">
+        <label for="payment-input">Cash Payment (PHP)</label>
+        <input type="number" id="payment-input" min="0" step="0.01" placeholder="Enter cash amount" />
+        <button id="checkout-btn">Checkout via COBOL</button>
+      </div>
+
+      <div id="receipt-box" class="receipt hidden"></div>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
